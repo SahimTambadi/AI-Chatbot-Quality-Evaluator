@@ -1,0 +1,36 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+# Local backup copies
+app.py_backup
+*_backup.py
+*before*backup*.py
+
+# Temporary debugging scripts
+check_*.py
+try_*.py
+view_*.py
+
+# Old dependency snapshot
+requirements-before-ai.txt

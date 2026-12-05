@@ -32,6 +32,7 @@ from components.common import (
     metric_card_row,
 )
 from test_cases import get_active_test_cases
+from database import initialize_database
 # =========================================================
 # 1. PAGE CONFIGURATION
 # =========================================================
@@ -249,7 +250,19 @@ def load_database(database_name):
 
 
 try:
+    # Create database and required tables if they do not exist.
+    initialize_database()
+
+    # Load evaluation and security history.
     history, security_data = load_database(DB_NAME)
+
+except Exception as error:
+    st.error(f"Database error: {error}")
+    st.info(
+        "Database initialization or loading failed. "
+        "Check the database schema and application logs."
+    )
+    st.stop()
 
 except Exception as error:
     st.error(f"Database error: {error}")
